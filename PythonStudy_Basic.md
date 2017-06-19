@@ -49,3 +49,25 @@ for lens in lens :
 print(words)
 print(lenSum)
 ```
+
+#### Multiple Arguments for Functions
+
+``` python
+
+def foo(first, second, third, *therest):
+    print("First: %s" % first)
+    print("Second: %s" % second)
+    print("Third: %s" % third)
+    print("And all the rest... %s" % list(therest))
+
+foo("hello", "world", "!", "hah", "a", "huh", "u")
+
+-------------
+
+First: hello
+Second: world
+Third: !
+And all the rest... ['hah', 'a', 'huh', 'u']
+
+
+```
