@@ -1,7 +1,7 @@
 [To Home](https://github.com/dknife/dknife.github.io/wiki)
 
 Jump to 
-| [Research](https://github.com/dknife/dknife.github.io/wiki/Research_Homepage) |  
+| [Research](https://github.com/dknife/dknife.github.io/wiki/Research_Homepage) |
 [Lectures](https://github.com/dknife/dknife.github.io/wiki/Lecture_Homepage) | 
 [Bookmarks](https://github.com/dknife/dknife.github.io/wiki/Bookmarks_Homepage) |
 
