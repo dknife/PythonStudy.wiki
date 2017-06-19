@@ -9,3 +9,8 @@ Jump to
 
 
 ### Basics
+
+
+### PyGame
+
+> py -m pip install pygame
