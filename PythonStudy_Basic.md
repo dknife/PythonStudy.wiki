@@ -1,8 +1,8 @@
 To [PythonStudy Home](https://github.com/dknife/PythonStudy/wiki)
 
-### Basics
+## Basics
 
-#### Generator
+### Generator
 
 ``` python
 import matplotlib.pyplot as plt
@@ -30,7 +30,7 @@ plt.show()
 
 ```
 
-#### List Comprehension
+### List Comprehension
 
 ``` python
 sentence = "the quick brown fox jumps over the lazy dog"
@@ -50,7 +50,7 @@ print(words)
 print(lenSum)
 ```
 
-#### Multiple Arguments for Functions
+### Multiple Arguments for Functions
 
 ``` python
 
@@ -71,4 +71,16 @@ First: hello
 Second: world
 Third: !
 And all the rest... ['hah', 'a', 'huh', 'u']
+```
+
+### Set
+
+``` python
+mySet = set("my name is Eric and Eric is my name".split())
+
+print(mySet)
+```
+```
+---------------
+{'is', 'my', 'name', 'and', 'Eric'}
 ```
