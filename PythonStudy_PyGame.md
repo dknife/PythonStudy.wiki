@@ -10,7 +10,7 @@ To [PythonStudy Home](https://github.com/dknife/PythonStudy/wiki)
 
 #### BouncingBall
 
-<img src="https://github.com/dknife/PythonStudy/blob/master/PyGame/images/01BouncingBall.JPG">
+<img src="https://github.com/dknife/PythonStudy/blob/master/PyGame/images/01BouncingBall.JPG" width=200>
 
 ``` python
 import sys, pygame
