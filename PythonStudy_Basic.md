@@ -98,8 +98,7 @@ print(mySet)
 ``` python
 import json
 
-# fix this function, so it adds the given name
-# and salary pair to salaries_json, and return it
+# it adds the given name and salary pair to salaries_json, and return it
 def add_employee(salaries_json, name, salary):
     # Add your code here
     salaries = json.loads(salaries_json)
