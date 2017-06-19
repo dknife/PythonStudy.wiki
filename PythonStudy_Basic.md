@@ -62,12 +62,13 @@ def foo(first, second, third, *therest):
 
 foo("hello", "world", "!", "hah", "a", "huh", "u")
 
+```
+
+```
 -------------
 
 First: hello
 Second: world
 Third: !
 And all the rest... ['hah', 'a', 'huh', 'u']
-
-
 ```
