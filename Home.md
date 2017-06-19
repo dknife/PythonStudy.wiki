@@ -9,8 +9,4 @@ Jump to
 
 
 | [[Basic|PythonStudy_Basic]]
-
-
-### PyGame
-
-> py -m pip install pygame
+| [[PyGame|PythonStudy_PyGame]]
