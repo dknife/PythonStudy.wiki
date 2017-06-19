@@ -113,3 +113,18 @@ print(decoded_salaries["Alfred"])
 print(decoded_salaries["Jane"])
 print(decoded_salaries["Me"])
 ```
+
+
+### Partial
+
+``` python 
+#partial function
+
+from functools import partial
+
+def mult(x,y) :
+    return x*y
+
+dbl = partial(mult, 2)
+print(dbl(5))
+```
