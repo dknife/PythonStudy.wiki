@@ -11,11 +11,14 @@ Jump to
 | [[Basic|PythonStudy_Basic]]
 
 | [[matplotlib|PythonStudy_matplotlib]]
+
 <img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/01Bars.JPG" width=100>
 <img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/PolarBar.JPG" width=100>
 
 | [[PyOpenGL|PythonStudy_PyOpenGL]]
+
 <img src="https://github.com/dknife/PythonStudy/blob/master/PyOpenGL/images/PyOpenGLTest.JPG" width=100>
 
 | [[PyGame|PythonStudy_PyGame]]
+
 <img src="https://github.com/dknife/PythonStudy/blob/master/PyGame/images/01BouncingBall.JPG" width=100>
