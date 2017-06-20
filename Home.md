@@ -9,5 +9,6 @@ Jump to
 
 
 | [[Basic|PythonStudy_Basic]]
+| [[matplotlib|PythonStudy_matplotlib]]
 | [[PyOpenGL|PythonStudy_PyOpenGL]]
 | [[PyGame|PythonStudy_PyGame]]
