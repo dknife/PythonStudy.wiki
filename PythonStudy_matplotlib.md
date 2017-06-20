@@ -1,11 +1,9 @@
 To [PythonStudy Home](https://github.com/dknife/PythonStudy/wiki)
 
 
-### PyOpenGL
+### matplotlib
 
 > py -m pip install matplotlib
-
-
 
 
 #### Simple Bar chart
