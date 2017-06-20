@@ -8,9 +8,9 @@ To [PythonStudy Home](https://github.com/dknife/PythonStudy/wiki)
 
 
 
-#### Simple GL Window
+#### Simple GL Window with a Rotating Teapot
 
-<img src="https://github.com/dknife/PythonStudy/blob/master/PyGame/images/01BouncingBall.JPG" width=200>
+<img src="https://github.com/dknife/PythonStudy/blob/master/PyOpenGL/images/PyOpenGLTest.JPG" width=200>
 
 ``` python
 # First Python OpenGL program
