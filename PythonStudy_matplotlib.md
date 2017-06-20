@@ -8,7 +8,7 @@ To [PythonStudy Home](https://github.com/dknife/PythonStudy/wiki)
 
 #### Simple Bar chart
 
-<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/01Bars.JPG" width=200>
+<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/01Bars.JPG" width=300>
 
 ``` python
 import matplotlib.pyplot as plt
