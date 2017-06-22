@@ -5,6 +5,7 @@ To [PythonStudy Home](https://github.com/dknife/PythonStudy/wiki)
 ### Products of Various Data
 
 ``` python
+--------------------------------- 결과 ----------------
 import numpy as np
 
 def printProducts(x, y) :
