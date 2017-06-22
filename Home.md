@@ -8,7 +8,7 @@ Jump to
 ## Young-Min's Python Study
 
 
-| [[Basic|PythonStudy_Basic]]
+| [[Python Basic|PythonStudy_Basic]]  | [[Linear Algebra|PythonStudy_LinearAlgebra]] 
 
 | [[matplotlib|PythonStudy_matplotlib]]
 
