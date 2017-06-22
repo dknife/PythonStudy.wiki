@@ -149,3 +149,28 @@ for bar in bars:
 plt.show()
 
 ```
+
+### Histogram
+
+<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/histogram.JPG" width=300>
+
+``` python
+import matplotlib.pyplot as plt
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(0, 100, 1000)
+y = 100 + 15*np.random.randn(1000)
+
+plt.figure(1)
+ax1 = plt.subplot(211) # 2 rows, 1 column, figure 1
+plt.scatter(x, y, alpha=0.2);
+ax2 = plt.subplot(212) # 2 rows, 1 column, figure 2
+n, bins, patches = plt.hist(y, 50, normed=1, color='g', alpha=0.5)
+plt.grid(True)
+print(n, bins, patches)
+
+
+plt.show()
+```
