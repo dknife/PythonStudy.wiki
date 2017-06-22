@@ -69,7 +69,7 @@ printProducts(a,b)
 ```
 
 
-### Matrices representation
+### Matrix representation
 ``` python
 import numpy as np
 
