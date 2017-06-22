@@ -3,7 +3,7 @@ To [PythonStudy Home](https://github.com/dknife/PythonStudy/wiki)
 ## Basics
 
 ### Basic Programming with List, for, if and class
-```
+``` python
 import numpy as np
 import math
 class Triangle :
