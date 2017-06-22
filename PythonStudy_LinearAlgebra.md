@@ -5,7 +5,7 @@ To [PythonStudy Home](https://github.com/dknife/PythonStudy/wiki)
 ### Products of Various Data
 
 ``` python
---------------------------------- 결과 ----------------
+
 import numpy as np
 
 def printProducts(x, y) :
@@ -37,6 +37,7 @@ b = [[3,3], [4,4]]
 printProducts(a,b)
 ```
 ```
+--------------------------------- 결과 ----------------
 3  dot  4  =  12
 3  vdot  4  =  12
 3  inner  4  =  12
