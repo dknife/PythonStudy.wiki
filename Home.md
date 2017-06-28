@@ -15,6 +15,8 @@ Jump to
 <img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/01Bars.JPG" width=100>
 <img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/PolarBar.JPG" width=100>
 <img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/histogram.JPG" width=100>
+<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/bubble.gif" width=200>
+<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/quick.gif" width=200>
 
 | [[PyOpenGL|PythonStudy_PyOpenGL]]
 
