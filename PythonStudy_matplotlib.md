@@ -186,6 +186,8 @@ print(n, bins, patches)
 plt.show()
 ```
 
+<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/bubble.gif" width=200>
+
 ### FuncAnimation
 ``` python
 import numpy as np
@@ -245,6 +247,8 @@ ani = FuncAnimation(fig, update,  interval=1, blit=True)
 plt.show()
 
 ```
+
+<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/quick.gif" width=200>
 
 ### ArtistAnimation
 ``` python
