@@ -186,7 +186,7 @@ print(n, bins, patches)
 plt.show()
 ```
 
-<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/bubble.gif" width=200>
+<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/bubble.gif" width=256>
 
 ### FuncAnimation
 ``` python
@@ -248,7 +248,7 @@ plt.show()
 
 ```
 
-<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/quick.gif" width=200>
+<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/quick.gif" width=256>
 
 ### ArtistAnimation
 ``` python
