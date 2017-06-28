@@ -5,6 +5,13 @@ To [PythonStudy Home](https://github.com/dknife/PythonStudy/wiki)
 
 > py -m pip install matplotlib
 
+### install ffmpeg (for windows)
+
+1. Download FFMPEG for windows
+2. Unzip at proper location (i.e., D:\ffmpeg)
+3. Modify your Environment Variable "Path" include the ffmpeg directory (i.e.. D:\ffmpeg)
+
+
 
 #### Simple Bar chart
 
