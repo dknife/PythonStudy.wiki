@@ -33,8 +33,9 @@ Click -> [[Code|PyMat_PolarBars]]
 Click -> [[Code|PyMat_Histogram]]
 
 
+### ArtistAnimation
 
 <img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/quick.gif" width=256>
 Click -> [[Code|PyMat_ArtistAni]]
 
-### ArtistAnimation
+
