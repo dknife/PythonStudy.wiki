@@ -5,69 +5,7 @@ To [PythonStudy Home](https://github.com/dknife/PythonStudy/wiki)
 ### [[Products of Various Data|PyLA_Products]]
 
 
-``` python
 
-import numpy as np
-
-def printProducts(x, y) :
-    print(x, " dot ", y, " = ", np.dot(x, y))
-    print(x, " vdot ", y, " = ", np.vdot(x, y))
-    print(x, " inner ", y, " = ", np.inner(x, y))
-    print(x, " outer ", y, " = ", np.outer(x, y))
-
-
-#scalar dot
-a = 3
-b = 4
-printProducts(a,b)
-
-a = [1,2,3]
-b = [1,2,3]
-printProducts(a,b)
-
-a = 2 + 6j
-b = 3 + 2j
-printProducts(a,b)
-
-a = [2 + 6j, 1+3j]
-b = [3 + 2j, 3+1j]
-printProducts(a,b)
-
-a = [[1,1], [2,2]]
-b = [[3,3], [4,4]]
-printProducts(a,b)
-```
-```
---------------------------------- 결과 ----------------
-3  dot  4  =  12
-3  vdot  4  =  12
-3  inner  4  =  12
-3  outer  4  =  [[12]]
-[1, 2, 3]  dot  [1, 2, 3]  =  14
-[1, 2, 3]  vdot  [1, 2, 3]  =  14
-[1, 2, 3]  inner  [1, 2, 3]  =  14
-[1, 2, 3]  outer  [1, 2, 3]  =  [[1 2 3]
- [2 4 6]
- [3 6 9]]
-(2+6j)  dot  (3+2j)  =  (-6+22j)
-(2+6j)  vdot  (3+2j)  =  (18-14j)
-(2+6j)  inner  (3+2j)  =  (-6+22j)
-(2+6j)  outer  (3+2j)  =  [[-6.+22.j]]
-[(2+6j), (1+3j)]  dot  [(3+2j), (3+1j)]  =  (-6+32j)
-[(2+6j), (1+3j)]  vdot  [(3+2j), (3+1j)]  =  (24-22j)
-[(2+6j), (1+3j)]  inner  [(3+2j), (3+1j)]  =  (-6+32j)
-[(2+6j), (1+3j)]  outer  [(3+2j), (3+1j)]  =  [[-6.+22.j  0.+20.j]
- [-3.+11.j  0.+10.j]]
-[[1, 1], [2, 2]]  dot  [[3, 3], [4, 4]]  =  [[ 7  7]
- [14 14]]
-[[1, 1], [2, 2]]  vdot  [[3, 3], [4, 4]]  =  22
-[[1, 1], [2, 2]]  inner  [[3, 3], [4, 4]]  =  [[ 6  8]
- [12 16]]
-[[1, 1], [2, 2]]  outer  [[3, 3], [4, 4]]  =  [[3 3 4 4]
- [3 3 4 4]
- [6 6 8 8]
- [6 6 8 8]]
-```
 
 
 ### Matrix representation
