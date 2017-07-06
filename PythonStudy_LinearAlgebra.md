@@ -8,7 +8,7 @@ To [PythonStudy Home](https://github.com/dknife/PythonStudy/wiki)
 
 
 
-### Matrix representation
+### [[Matrix representation|PyLA_MatrixRepresentation]]
 ``` python
 import numpy as np
 
