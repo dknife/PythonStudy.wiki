@@ -4,14 +4,9 @@ To [PythonStudy Home](https://github.com/dknife/PythonStudy/wiki)
 
 ### [[Products of Various Data|PyLA_Products]]
 
+### [[Matrix Representation|PyLA_MatrixRepresentation]]
 
-
-
-
-### [[Matrix representation|PyLA_MatrixRepresentation]]
-
-
-### Matrix Power 
+### [[Matrix Power|PyLA_MatrixPower]]
 
 ``` python
 import numpy as np
