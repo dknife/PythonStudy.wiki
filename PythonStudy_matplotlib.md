@@ -17,7 +17,7 @@ To [PythonStudy Home](https://github.com/dknife/PythonStudy/wiki)
 
 <img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/01Bars.JPG" width=300>
 
-[Code|PyMat_SimpleBar]
+[[Code|PyMat_SimpleBar]]
 
 
 
