@@ -1,4 +1,4 @@
-[Up](https://github.com/dknife/PythonStudy/wiki/PythonStudy_matplotlib)
+[Back to matplotlib study home](https://github.com/dknife/PythonStudy/wiki/PythonStudy_matplotlib)
 
 ``` python
 import matplotlib.pyplot as plt
