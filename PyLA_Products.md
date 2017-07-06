@@ -1,7 +1,8 @@
 [Back to Linear Algebra with Python](https://github.com/dknife/PythonStudy/wiki/PythonStudy_LinearAlgebra)
 
-``` python
+### Products of Various Data
 
+``` python
 import numpy as np
 
 def printProducts(x, y) :
