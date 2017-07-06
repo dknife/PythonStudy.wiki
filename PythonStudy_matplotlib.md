@@ -32,10 +32,11 @@ Click -> [[Code|PyMat_PolarBars]]
 <img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/histogram.JPG" width=300>
 Click -> [[Code|PyMat_Histogram]]
 
+### FuncAnimation
+
 <img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/bubble.gif" width=256>
 Click -> [[Code|PyMat_FuncAni]]
 
-### FuncAnimation
 
 
 ### ArtistAnimation
