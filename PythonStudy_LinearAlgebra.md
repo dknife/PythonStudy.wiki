@@ -8,3 +8,4 @@ To [PythonStudy Home](https://github.com/dknife/PythonStudy/wiki)
 
 ### [[Matrix Power|PyLA_MatrixPower]]
 
+### [[Eigenvalues|PyLA_Eigenvalues]]
