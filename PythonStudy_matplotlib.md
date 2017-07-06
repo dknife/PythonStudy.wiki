@@ -17,7 +17,7 @@ To [PythonStudy Home](https://github.com/dknife/PythonStudy/wiki)
 
 <img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/01Bars.JPG" width=300>
 
-[[Code|PyMat_SimpleBar]]
+Click -> [[Code|PyMat_SimpleBar]]
 
 
 
@@ -25,7 +25,7 @@ To [PythonStudy Home](https://github.com/dknife/PythonStudy/wiki)
 
 <img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/PolarBar.JPG" width=300>
 
-[[Code|PyMat_PolarBars]]
+Click -> [[Code|PyMat_PolarBars]]
 
 ``` python
 """
