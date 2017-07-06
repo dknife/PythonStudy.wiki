@@ -1,3 +1,6 @@
+<h3><a href="https://github.com/dknife/PythonStudy/wiki/PythonStudy_matplotlib" >Back to matplotlib study home</a></h3>
+
+
 ``` python
 # -----------------------------------------------------------------------------
 # 2017, Young-Min Kang. All Rights Reserved.
