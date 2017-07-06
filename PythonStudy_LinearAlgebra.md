@@ -2,7 +2,8 @@ To [PythonStudy Home](https://github.com/dknife/PythonStudy/wiki)
 
 ## Linear Algebra with Python
 
-### Products of Various Data
+### [[Products of Various Data|PyLA_Products]]
+
 
 ``` python
 
