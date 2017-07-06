@@ -1,4 +1,5 @@
-[Back to matplotlib study home](https://github.com/dknife/PythonStudy/wiki/PythonStudy_matplotlib)
+<a href="https://github.com/dknife/PythonStudy/wiki/PythonStudy_matplotlib" >Back to matplotlib study home</a>
+
 
 ``` python
 import matplotlib.pyplot as plt
