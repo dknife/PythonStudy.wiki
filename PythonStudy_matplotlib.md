@@ -45,3 +45,7 @@ Click -> [[Code|PyMat_FuncAni]]
 Click -> [[Code|PyMat_ArtistAni]]
 
 
+### Buttons
+
+<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/curveDrop.gif" width=256>
+Click -> [[Code|PyMat_Buttons]]
