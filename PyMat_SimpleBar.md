@@ -1,3 +1,5 @@
+[Up](https://github.com/dknife/PythonStudy/wiki/PythonStudy_matplotlib)
+
 ``` python
 import matplotlib.pyplot as plt
 
