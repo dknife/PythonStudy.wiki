@@ -1,4 +1,4 @@
-To [PythonStudy Home](https://github.com/dknife/PythonStudy/wiki)
+To <h3><a href="https://github.com/dknife/PythonStudy/wiki">PythonStudy Home</a></h3>
 
 
 ### matplotlib
