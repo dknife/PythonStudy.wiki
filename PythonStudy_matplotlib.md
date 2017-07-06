@@ -25,6 +25,8 @@ To [PythonStudy Home](https://github.com/dknife/PythonStudy/wiki)
 
 <img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/PolarBar.JPG" width=300>
 
+[[Code|PyMat_PolarBars]]
+
 ``` python
 """
 =======================
