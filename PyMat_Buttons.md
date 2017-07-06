@@ -2,49 +2,82 @@
 
 
 ``` python
+# -----------------------------------------------------------------------------
+# 2017, Young-Min Kang. All Rights Reserved.
+# Harmonic Oscillator
+# -----------------------------------------------------------------------------
+
 import numpy as np
+import matplotlib
 import matplotlib.pyplot as plt
-import matplotlib.animation as animation
-N = 100
-fig, ax = plt.subplots()
-xdata = np.arange(0,N)
-ydata = np.random.randn(N)+3
+from matplotlib.animation import FuncAnimation
+from matplotlib.widgets import Button
 
-ims = []
+matplotlib.rcParams['toolbar'] = 'None'
 
-def partition(list, s, e):
-    left = s+1
-    right = e
-    p = list[s]
-    done = False
-    while not done :
-        while left <= right and list[left]<=p:
-            left += 1
-        while list[right]>=p and right>=left:
-            right -= 1
-        if left > right:
-            done = True
-        else :
-            temp = list[left]
-            list[left] = list[right]
-            list[right] = temp
+fig = plt.figure(figsize=(6, 6), facecolor='white')
 
-    list[s] = list[right]
-    list[right] = p
-    return right
+N = 500
+P = np.ones((N,2))
+P[:,0] = np.linspace(-10,10,N)
+P[:,1] = 3*np.cos(P[:,0]) + 10
+V = np.random.uniform(0,0, (N,2))
+k = 10.0
+d = 0.1
+g = np.array([0,-9.8])
+scat = plt.scatter(P[:, 0], P[:, 1], s=1.5, c='red')
+plt.xlim(-10,10)
+plt.ylim(0,20)
 
+startFlag = True
 
-def qsort(list, start, end) :
-    if start<end :
-        pivot = partition(list, start, end)
-        ims.append(plt.bar(xdata, ydata, color='c'))
-        qsort(list, start, pivot-1)
-        qsort(list, pivot+1, end)
+def start(event) :
+    global startFlag
+    startFlag = True
 
-plt.title("Quicksort with normally distributed random numbers")
-qsort(ydata, 0, N-1)
-#plt.bar(xdata, ydata)
-im_ani = animation.ArtistAnimation(fig, ims, interval=50, repeat_delay=100, blit=True)
+def reset(event) :
+    global P, V, startFlag, N
+    P = np.ones((N, 2))
+    P[:, 0] = np.linspace(-10, 10, N)
+    P[:, 1] = 3 * np.cos(P[:, 0]) + 10
+    V = np.random.uniform(0, 0, (N, 2))
+    startFlag = False
+
+def update(frame) :
+    global P, S, k, d, startFlag, N
+    if startFlag is False:
+        scat.set_offsets(P)
+        return scat,
+    h = 0.001
+    for i in range(N):
+        V[i] += g*h
+    for i in range(N):
+        P[i] += V[i]
+
+    # collision
+    e = np.random.uniform(0.9, 0.9, 1); #0.5;
+    for i in range(N):
+        if P[i][1] < 0:
+            e = 0.5 + np.abs(P[i][0]/20.0)
+            P[i][1] -= (1.0+e)*P[i][1]
+            if V[i][1] < 0:
+                V[i][1] -= (1.0 + e) * V[i][1]
+
+    scat.set_offsets(P)
+    return scat,
+
+plt.grid(True)
+
+startBox = plt.axes([0.1, 0.9, 0.1, 0.05])
+bStart = Button(startBox, 'Drop')
+bStart.on_clicked(start)
+
+resetBox = plt.axes([0.2, 0.9, 0.1, 0.05])
+bReset = Button(resetBox, 'Reset')
+bReset.on_clicked(reset)
+
+animation = FuncAnimation(fig, update, interval = 10, frames=500, blit=True )
+#animation.save('curveDrop.mp4', writer="ffmpeg")
 plt.show()
 
 ```
