@@ -33,6 +33,8 @@ Click -> [[Code|PyMat_PolarBars]]
 
 <img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/histogram.JPG" width=300>
 
+Click -> [[Code|PyMat_Histogram]]
+
 ``` python
 import matplotlib.pyplot as plt
 
@@ -59,6 +61,7 @@ plt.show()
 ```
 
 <img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/bubble.gif" width=256>
+Click -> [[Code|PyMat_FuncAni]]
 
 ### FuncAnimation
 ``` python
@@ -121,6 +124,7 @@ plt.show()
 ```
 
 <img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/quick.gif" width=256>
+Click -> [[Code|PyMat_ArtistAni]]
 
 ### ArtistAnimation
 ``` python
