@@ -103,4 +103,6 @@ bReset = Button(resetBox, 'Reset')
 bReset.on_clicked(reset)
 
 animation = FuncAnimation(fig, update, interval = 10, blit=True)
-plt.show()```
+plt.show()
+
+```
