@@ -19,6 +19,7 @@ Jump to
 <img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/quick.gif" width=100>
 <img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/curveDrop.gif" width=100>
 <img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/triangle.gif" width=100>
+<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/harmonic.gif" width=100>
 
 | [[PyOpenGL|PythonStudy_PyOpenGL]]
 
