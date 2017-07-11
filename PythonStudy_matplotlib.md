@@ -54,6 +54,6 @@ Click -> [[Code|PyMat_Buttons]]
 
 ### Simulation with Euler Integration
 
-<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/curveDrop.gif" width=256>
+<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/triangle.gif" width=256>
 Click -> [[Code|PyMat_SimulationEuler]]
 
