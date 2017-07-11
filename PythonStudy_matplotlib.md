@@ -56,8 +56,14 @@ Click -> [[Code|PyMat_Buttons]]
 
 
 
-### Simulation with Euler Integration
+### Simulation: Simple Euler Spring-Damper vs. Young-Min's Harmonic Spring-Damper
 
 <img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/triangle.gif" width=256>
 Click -> [[Code|PyMat_SimulationEuler]]
+
+### Simulation with Euler Integration
+
+<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/harmonic.gif" width=256>
+Click -> [[Code|PyMat_SimulationHarmonic]]
+
 
