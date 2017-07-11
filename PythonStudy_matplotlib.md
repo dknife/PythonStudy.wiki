@@ -11,6 +11,10 @@ To [PythonStudy Home](https://github.com/dknife/PythonStudy/wiki)
 2. Unzip at proper location (i.e., D:\ffmpeg)
 3. Modify your Environment Variable "Path" include the ffmpeg directory (i.e.. D:\ffmpeg)
 
+### convert mpeg4 video to gif
+
+> ffmpeg -i mpeg4movie.mp4 -r framerate -s widthxheight giffilename.gif
+
 
 
 #### Simple Bar chart
