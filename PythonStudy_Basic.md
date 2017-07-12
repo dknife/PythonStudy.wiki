@@ -4,7 +4,7 @@ To [PythonStudy Home](https://github.com/dknife/PythonStudy/wiki)
 
 ### Basic Programming with List, for, if and class
 
-[[Code_PyBasicListForIfClass]]
+[[View Code|Code_PyBasicListForIfClass]]
 
 ``` python
 import numpy as np
@@ -51,7 +51,7 @@ Max Triangle :
 ```
 ### Generator
 
-[[Code_PyBasicGenerator]]
+[[View Code|Code_PyBasicGenerator]]
 
 ``` python
 import matplotlib.pyplot as plt
@@ -81,7 +81,7 @@ plt.show()
 
 ### List Comprehension
 
-[[Code_PyBasicListComprehension]]
+[[View Code|Code_PyBasicListComprehension]]
 
 ``` python
 sentence = "the quick brown fox jumps over the lazy dog"
@@ -103,7 +103,7 @@ print(lenSum)
 
 ### Multiple Arguments for Functions
 
-[[Code_PyBasicMultiArgs]]
+[[View Code|Code_PyBasicMultiArgs]]
 
 ``` python
 
@@ -128,7 +128,7 @@ And all the rest... ['hah', 'a', 'huh', 'u']
 
 ### Set
 
-[[Code_PyBasicSet]]
+[[View Code|Code_PyBasicSet]]
 
 ``` python
 mySet = set("my name is Eric and Eric is my name".split())
@@ -150,50 +150,5 @@ print(mySet)
 
 ### Serialize
 
-[[Code_PyBasicSerialize]]
+[[View Code|Code_PyBasicSerialize]]
 
-``` python
-import json
-
-# it adds the given name and salary pair to salaries_json, and return it
-def add_employee(salaries_json, name, salary):
-    # Add your code here
-    salaries = json.loads(salaries_json)
-    salaries[name] = salary
-    return json.dumps(salaries)
-
-# test code
-salaries = '{"Alfred" : 300, "Jane" : 400 }'
-new_salaries = add_employee(salaries, "Me", 800)
-decoded_salaries = json.loads(new_salaries)
-print(decoded_salaries["Alfred"])
-print(decoded_salaries["Jane"])
-print(decoded_salaries["Me"])
-```
-
-
-### Partial Function
-
-[[Code_PyBasicPartialFunc]]
-
-``` python 
-from functools import partial
-
-def mult(x,y) :
-    return x*y
-
-def power(x,y) :
-    return y**x
-
-dbl = partial(mult, 2)
-sqr = partial(power, 2)
-
-print(dbl(5))
-print(sqr(5))
-
-```
-```
-결과 -------------------
-10
-25
-```
