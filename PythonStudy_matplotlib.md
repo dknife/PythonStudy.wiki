@@ -16,6 +16,7 @@ To [PythonStudy Home](https://github.com/dknife/PythonStudy/wiki)
 > ffmpeg -i mpeg4movie.mp4 -r framerate -s widthxheight giffilename.gif
 
 
+## Click Image to View Code
 
 #### Simple Bar chart
 
