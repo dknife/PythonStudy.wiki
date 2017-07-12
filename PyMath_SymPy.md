@@ -1,5 +1,7 @@
 [Back to Linear Algebra with Python](https://github.com/dknife/PythonStudy/wiki/PythonStudy_LinearAlgebra)
 
+#Python, you are SICK!
+
 ### Math with SymPy
 
 If you are using sympy package in Anaconda, make sure your Anaconda python is correctly pointed at in your project settings. - y.m. kang
