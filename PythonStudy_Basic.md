@@ -6,6 +6,10 @@ To [PythonStudy Home](https://github.com/dknife/PythonStudy/wiki)
 
 [[View Code|Code_PyBasicListForIfClass]]
 
+### List, Tuple, and Negative Indices
+
+[[View Code|Code_PyBasicListTupleNegativeIdx]]
+
 
 ### Generator
 
