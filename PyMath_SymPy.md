@@ -2,6 +2,8 @@
 
 ### Math with SymPy
 
+If you are using sympy package in Anaconda, make sure your project interpreter is corrected pointed in your project setting.
+ 
 ``` python
 from sympy import Symbol, factor, pprint, solve
 
