@@ -1,6 +1,6 @@
 [Back to Linear Algebra with Python](https://github.com/dknife/PythonStudy/wiki/PythonStudy_LinearAlgebra)
 
-#Python, you are SICK!
+# Python, you are SICK!
 
 ### Math with SymPy
 
