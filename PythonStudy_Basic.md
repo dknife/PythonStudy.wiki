@@ -3,6 +3,9 @@ To [PythonStudy Home](https://github.com/dknife/PythonStudy/wiki)
 ## Basics
 
 ### Basic Programming with List, for, if and class
+
+[[Code_PyBasicListForIfClass]]
+
 ``` python
 import numpy as np
 import math
@@ -48,6 +51,8 @@ Max Triangle :
 ```
 ### Generator
 
+[[Code_PyBasicGenerator]]
+
 ``` python
 import matplotlib.pyplot as plt
 import math
@@ -76,6 +81,8 @@ plt.show()
 
 ### List Comprehension
 
+[[Code_PyBasicListComprehension]]
+
 ``` python
 sentence = "the quick brown fox jumps over the lazy dog"
 words = sentence.split()
@@ -95,6 +102,8 @@ print(lenSum)
 ```
 
 ### Multiple Arguments for Functions
+
+[[Code_PyBasicMultiArgs]]
 
 ``` python
 
@@ -119,6 +128,8 @@ And all the rest... ['hah', 'a', 'huh', 'u']
 
 ### Set
 
+[[Code_PyBasicSet]]
+
 ``` python
 mySet = set("my name is Eric and Eric is my name".split())
 
@@ -138,6 +149,8 @@ print(mySet)
 ```
 
 ### Serialize
+
+[[Code_PyBasicSerialize]]
 
 ``` python
 import json
@@ -159,7 +172,9 @@ print(decoded_salaries["Me"])
 ```
 
 
-### Partial
+### Partial Function
+
+[[Code_PyBasicPartialFunc]]
 
 ``` python 
 from functools import partial
