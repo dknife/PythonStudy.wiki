@@ -2,7 +2,7 @@
 
 ### Math with SymPy
 
-If you are using sympy package in Anaconda, make sure your project interpreter is corrected pointed in your project setting.
+If you are using sympy package in Anaconda, make sure your project interpreter is corrected pointed in your project setting. - y.m. kang
  
 ``` python
 from sympy import Symbol, factor, pprint, solve
