@@ -296,3 +296,668 @@ animation = FuncAnimation(fig, update, interval = 10, blit=True)
 #animation.save('triangle.mp4', writer="ffmpeg")
 plt.show()
 ```
+
+
+### version 0718
+``` python
+# -----------------------------------------------------------------------------
+# 2017, Young-Min Kang. All Rights Reserved.
+# Euler simulation of Spring-Damper
+# -----------------------------------------------------------------------------
+
+import numpy as np
+import matplotlib
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation
+from matplotlib.widgets import Button
+from matplotlib import collections as mc
+
+matplotlib.rcParams['toolbar'] = 'None'
+
+fig, ax = plt.subplots()
+
+def distance(a, b) :
+    lx = a[0] - b[0]
+    ly = a[1] - b[1]
+    return np.sqrt(lx*lx+ly*ly)
+
+nW = 8
+nH = 8
+nP = nW * nH
+nS = (nW-1)*nH + (nH-1)*nW + (nW-1)*(nH-1)*2
+wLen = 1.0
+h = 0.01
+k = 20000.0
+d = 0.2
+mass = 0.5
+
+g = np.array([0,-9.8])
+
+P = np.zeros((nP,2))
+S = np.zeros((nS,2), dtype=np.int)
+Vs = np.zeros((nP,2))
+Vx = np.zeros((nP,2))
+Fs = np.zeros((nP,2))
+Fx = np.zeros((nP,2))
+dX = np.zeros((nP,2))
+
+def SetVertices(nw, nh, width) :
+    idx = 0
+    for i in range(nw):
+        for j in range(nh):
+            P[idx]=[i*width,15.0-j*width]
+            idx+=1
+
+def SetSprings(nw, nh) :
+    for i in range((nw-1)*nh) :
+        r = i//(nw-1)
+        c = i%(nw-1)
+        idx = c*nh+r
+        S[i] = [idx, idx+nh]
+    for i in range((nh-1)*nw) :
+        c = i//(nh-1)
+        r = i%(nh-1)
+        idx = c*nh+r
+        S[i+(nw-1)*nh] = [idx, idx+1]
+    for i in range(0, (nw-1)*(nh-1)*2, 2):
+        halfI = i/2
+        r = halfI//(nw - 1)
+        c = halfI %(nw - 1)
+        idx = c * nh + r
+        S[i + (nw - 1) * nh + (nh - 1) * nw]     = [idx, idx + 1 + nh]
+        S[i + (nw - 1) * nh + (nh - 1) * nw + 1] = [idx + 1, idx + nh]
+
+
+SetVertices(nW, nH, wLen)
+SetSprings(nW, nH)
+
+l0 = []
+
+for i in range(nS):
+    a = S[i][0]
+    b = S[i][1]
+    l0.append(distance(P[a], P[b]))
+
+
+scat = plt.scatter(P[:, 0], P[:, 1])
+
+#polygon1 = Polygon([P[0], P[1], P[2]], closed = True)
+#polygon2 = Polygon([P[1], P[3], P[2]], closed = True)
+#patch=ax.add_patch(polygon1)
+#patch=ax.add_patch(polygon2)
+
+plt.xlim(-10,10)
+plt.ylim(0,20)
+
+startFlag = True
+
+def getTime(deformation, deriv_deform, frequency, amplitude) :
+    arcsine = 0.0
+    defPerAmp = deformation / amplitude
+    if defPerAmp > 1.0 :
+        defPerAmp = 1.0
+    elif defPerAmp < -1.0 :
+        defPerAmp = -1.0
+
+    if amplitude != 0.0:
+        arcsine = np.arcsin(defPerAmp)
+    else :
+        return 0.0
+
+    if deformation > 0 and deriv_deform < 0:
+        arcsine = np.pi - arcsine
+
+    if deformation <= 0:
+        if deriv_deform > 0:
+            arcsine = 2.0 * np.pi + arcsine
+        else:
+            arcsine = np.pi - arcsine
+
+    t = arcsine
+    if frequency != 0.0 :
+        return t / frequency
+    else :
+        return 0.0
+
+def getPhi(alpha, omega, A, k, T0, h) :
+    exp_kdt0 = np.exp(-alpha * T0)
+    exp_kdh = np.exp(-alpha * h)
+    coeff =  A * k / ((omega * omega + alpha * alpha))  # 0.5 should be inverse proportional to mass
+    swt = np.sin(omega * T0)
+    cwt = np.cos(omega * T0)
+    swh = np.sin(omega * h)
+    cwh = np.cos(omega * h)
+
+    f = -coeff * exp_kdt0 * (swt * (exp_kdh * (alpha * cwh - omega * swh) - alpha)
+                             + cwt * (exp_kdh * (alpha * swh + omega * cwh) - omega))
+    return f
+
+def getPhi2(alpha, omega, A, k, T0, h) :
+    exp_kdt0 = np.exp(-alpha * T0)
+    exp_kdh = np.exp(-alpha * h)
+    swt = np.sin(omega * T0)
+    cwt = np.cos(omega * T0)
+    swh = np.sin(omega * h)
+    cwh = np.cos(omega * h)
+
+    return A * exp_kdt0 * ( exp_kdh *(swt*cwh+cwt*swh) - swt)
+
+def start(event) :
+    global startFlag
+    startFlag = True
+
+def reset(event) :
+    global P, V, startFlag, nW, nH, wLen
+    SetVertices(nW, nH, wLen)
+    SetSprings(nW, nH)
+    startFlag = False
+
+def update(frame) :
+    global P, S, Fs, Fx, Vs, Vx, l0, k, d, startFlag
+
+    if startFlag is False:
+        scat.set_offsets(P)
+        return scat,
+
+    omega = (k / mass - (d ** 2.0) / (4.0 * mass ** 2.0)) ** 0.5
+    alpha = d *  (k**0.5) / (2.0*mass)
+
+    for i in range(nP):
+        Fs[i] = [0,0]
+        Fx[i] = [0,0]
+        dX[i] = [0,0]
+
+
+    for i in range(nS):  # for every spring
+        a = S[i][0]
+        b = S[i][1]
+        l = distance(P[a], P[b])
+
+        vr = Vx[b]-Vx[a]
+        deform = l - l0[i]
+        ab = (P[b] - P[a])
+        if l > 0.0 :
+            abBar = ab / l
+            dldt = np.dot(ab, vr)/l
+        else :
+            abBar = np.array([1.0, 0.0])
+            dldt = 0.0
+
+        #alpha = d*k/(2.0*np.sqrt(k*(m1+m2))) ################### should be clearly explained
+
+        A = (deform * deform + dldt * dldt * mass / (2.0*k))**0.5
+
+        T0 = getTime(deform, dldt, omega, A)
+
+
+        #print(deform, dldt, omega1, A1)
+        #print(deform, dldt, omega2, A2)
+        #print(T01, T02)
+        phi = getPhi(alpha, omega, A, k, T0, h)/mass
+        Fs[a] += (phi)*abBar
+        #Fx[a] += d*vr
+        Fs[b] -= (phi)*abBar
+        #Fx[b] -= d*vr
+        phi2 = getPhi2(alpha, omega, A, k, T0, h)
+        dX[a] -= phi2*abBar/4
+        dX[b] += phi2*abBar/4
+    for i in range(nP):
+        if i != -1: # and i != nH*(nW-1) :
+            temp = Vs[i]
+            Vs[i] += Fs[i]
+            Vx[i] += Fx[i]*h/mass + g*h
+            pPos = P[i]
+            P[i] += dX[i] + Vx[i] * h
+            Vx[i] = (P[i]-pPos-0.5*(temp+Vs[i])*h)/h
+
+    for i in range(nP):
+        temp = P[i]
+
+        #Vx[i] += Vs[i]
+
+    # collision
+    e = 0.1;
+    for i in range(nP):
+        if P[i][1] < 0:
+            P[i][1] -= (1.0+e)*P[i][1]
+            if Vx[i][1] < 0:
+                Vx[i][1] -= (1.0 + e) * Vx[i][1]
+
+    scat.set_offsets(P)
+    return scat,
+
+def updateEuler(frame) :
+    global P, S, Fx, Vx, l0, k, d, startFlag
+    if startFlag is False:
+        scat.set_offsets(P)
+        return scat,
+
+
+    for i in range(nP):
+        Fx[i] = [0,0]
+
+    for i in range(nS):
+        a = S[i][0]
+        b = S[i][1]
+        l = distance(P[a], P[b])
+        vr = Vx[b]-Vx[a]
+        deform = l - l0[i]
+        ab = (P[b] - P[a])/l
+        Fx[a] += (k*deform)*ab + d*vr;
+        Fx[b] -= (k*deform)*ab + d*vr;
+
+    for i in range(nP):
+        if i != -1:  # and i != nH*(nW-1) :
+            Vx[i] += g*h + Fx[i]*h/mass
+    for i in range(nP):
+        P[i] += Vx[i]*h
+
+    # collision
+    e = 0.1;
+    for i in range(nP):
+        if P[i][1] < 0:
+            P[i][1] -= (1.0+e)*P[i][1]
+            if Vx[i][1] < 0:
+                Vx[i][1] -= (1.0 + e) * Vx[i][1]
+
+    scat.set_offsets(P)
+    return scat,
+
+plt.grid(True)
+
+startBox = plt.axes([0.1, 0.9, 0.1, 0.05])
+bStart = Button(startBox, 'Start')
+bStart.on_clicked(start)
+
+resetBox = plt.axes([0.2, 0.9, 0.1, 0.05])
+bReset = Button(resetBox, 'Reset')
+bReset.on_clicked(reset)
+
+animation = FuncAnimation(fig, update, frames=1000, interval = 30, blit=True)
+#animation.save('triangle.mp4', writer="ffmpeg")
+plt.show()
+```
+
+### version 0717
+``` python
+# -----------------------------------------------------------------------------
+# 2017, Young-Min Kang. All Rights Reserved.
+# Euler simulation of Spring-Damper
+# -----------------------------------------------------------------------------
+
+import numpy as np
+import matplotlib
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation
+from matplotlib.widgets import Button
+from matplotlib import collections as mc
+
+matplotlib.rcParams['toolbar'] = 'None'
+
+fig, ax = plt.subplots()
+
+def distance(a, b) :
+    lx = a[0] - b[0]
+    ly = a[1] - b[1]
+    return np.sqrt(lx*lx+ly*ly)
+
+nW = 10
+nH = 8
+nP = nW * nH
+nS = (nW-1)*nH + (nH-1)*nW + (nW-1)*(nH-1)*2
+wLen = 1.0
+
+P = np.zeros((nP,2))
+S = np.zeros((nS,2), dtype=np.int)
+V = np.zeros((nP,2))
+F = np.zeros((nP,2))
+
+def SetVertices(nw, nh, width) :
+    idx = 0
+    for i in range(nw):
+        for j in range(nh):
+            P[idx]=[i*width,15.0-j*width]
+            idx+=1
+
+def SetSprings(nw, nh) :
+    for i in range((nw-1)*nh) :
+        r = i//(nw-1)
+        c = i%(nw-1)
+        idx = c*nh+r
+        S[i] = [idx, idx+nh]
+    for i in range((nh-1)*nw) :
+        c = i//(nh-1)
+        r = i%(nh-1)
+        idx = c*nh+r
+        S[i+(nw-1)*nh] = [idx, idx+1]
+    for i in range(0, (nw-1)*(nh-1)*2, 2):
+        halfI = i/2
+        r = halfI//(nw - 1)
+        c = halfI %(nw - 1)
+        idx = c * nh + r
+        S[i + (nw - 1) * nh + (nh - 1) * nw]     = [idx, idx + 1 + nh]
+        S[i + (nw - 1) * nh + (nh - 1) * nw + 1] = [idx + 1, idx + nh]
+
+
+SetVertices(nW, nH, wLen)
+SetSprings(nW, nH)
+
+l0 = []
+
+for i in range(nS):
+    a = S[i][0]
+    b = S[i][1]
+    l0.append(distance(P[a], P[b]))
+
+k = 2000.0
+d = 0.2
+g = np.array([0,-9.8])
+scat = plt.scatter(P[:, 0], P[:, 1])
+
+#polygon1 = Polygon([P[0], P[1], P[2]], closed = True)
+#polygon2 = Polygon([P[1], P[3], P[2]], closed = True)
+#patch=ax.add_patch(polygon1)
+#patch=ax.add_patch(polygon2)
+
+plt.xlim(-10,10)
+plt.ylim(0,20)
+
+startFlag = True
+
+def start(event) :
+    global startFlag
+    startFlag = True
+
+def reset(event) :
+    global P, V, startFlag, nW, nH, wLen
+    SetVertices(nW, nH, wLen)
+    SetSprings(nW, nH)
+    startFlag = False
+
+def update(frame) :
+    global P, S, F, l0, k, d, startFlag
+    h = 0.01
+
+    if startFlag is False:
+        scat.set_offsets(P)
+        return scat,
+
+
+    for i in range(nP):
+        F[i] = [0,0]
+
+    for i in range(nS):  # for every spring
+        a = S[i][0]
+        b = S[i][1]
+        l = distance(P[a], P[b])
+        m1 = 0.5;
+        m2 = 0.5;
+        omega1 = k/m1
+        omega2 = k/m2
+        omega = np.sqrt(omega1 + omega2) #* np.sqrt(1-d*d/(4.0*(k)*(m1+m2)))
+
+        vr = V[b]-V[a]
+        deform = l - l0[i]
+        ab = (P[b] - P[a])
+        if l > 0.0 :
+            abBar = ab / l
+            dldt = np.dot(ab, vr)/l
+        else :
+            abBar = np.array([1.0, 0.0])
+            dldt = 0.0
+
+        #alpha = d*k/(2.0*np.sqrt(k*(m1+m2))) ################### should be clearly explained
+        alpha = d/ 2.0*(m1+m2)  # /(2.0*np.sqrt(k*(m1+m2))) ################### should be clearly explained
+        A = np.sqrt(deform*deform + dldt*dldt*(m1*m2)/(k*(m1+m2)))
+
+        dDA = 0.0
+        arcsine = 0.0
+        if A != 0.0 :
+            arcsine = np.arcsin(deform/A)
+
+        if deform>0 and dldt < 0 :
+            arcsine = np.pi - arcsine
+
+        if deform<=0 :
+            if dldt > 0 :
+                arcsine = 2.0 * np.pi + arcsine
+            else :
+                arcsine = np.pi - arcsine
+
+        t = arcsine
+        T0 = t/omega
+        exp_kdt0 = np.exp(-alpha*T0)
+        exp_kdh = np.exp(-alpha*h)
+        coeff =  0.5 * A * k / ((omega*omega + alpha*alpha)) # 0.5 should be inverse proportional to mass
+        swt = np.sin(omega*T0)
+        cwt = np.cos(omega*T0)
+        swh = np.sin(omega*h)
+        cwh = np.cos(omega*h)
+
+        f = -coeff*exp_kdt0 * ( swt*(exp_kdh*(alpha*cwh-omega*swh) - alpha) + cwt*(exp_kdh*(alpha*swh + omega*cwh) - omega) )
+        F[a] += (f/m1)*abBar;
+        F[b] -= (f/m2)*abBar;
+
+    for i in range(nP):
+        if i != 0: #and i != nH*(nW-1) :
+            vPrev = V[i];
+            V[i] +=  F[i] + g*h
+            P[i] += V[i]*h
+
+    # collision
+    e = 0.0;
+    for i in range(nP):
+        if P[i][1] < 0:
+            P[i][1] -= (1.0+e)*P[i][1]
+            if V[i][1] < 0:
+                V[i][1] -= (1.0 + e) * V[i][1]
+
+    scat.set_offsets(P)
+    return scat,
+
+plt.grid(True)
+
+startBox = plt.axes([0.1, 0.9, 0.1, 0.05])
+bStart = Button(startBox, 'Start')
+bStart.on_clicked(start)
+
+resetBox = plt.axes([0.2, 0.9, 0.1, 0.05])
+bReset = Button(resetBox, 'Reset')
+bReset.on_clicked(reset)
+
+animation = FuncAnimation(fig, update, frames=1000, interval = 30, blit=True)
+#animation.save('triangle.mp4', writer="ffmpeg")
+plt.show()
+```
+
+### version 0716
+``` python
+# -----------------------------------------------------------------------------
+# 2017, Young-Min Kang. All Rights Reserved.
+# Euler simulation of Spring-Damper
+# -----------------------------------------------------------------------------
+
+import numpy as np
+import matplotlib
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation
+from matplotlib.widgets import Button
+from matplotlib import collections as mc
+
+matplotlib.rcParams['toolbar'] = 'None'
+
+fig, ax = plt.subplots()
+
+def distance(a, b) :
+    lx = a[0] - b[0]
+    ly = a[1] - b[1]
+    return np.sqrt(lx*lx+ly*ly)
+
+nW = 10
+nH = 8
+nP = nW * nH
+nS = (nW-1)*nH + (nH-1)*nW + (nW-1)*(nH-1)*2
+wLen = 1.0
+
+P = np.zeros((nP,2))
+S = np.zeros((nS,2), dtype=np.int)
+V = np.zeros((nP,2))
+F = np.zeros((nP,2))
+
+def SetVertices(nw, nh, width) :
+    idx = 0
+    for i in range(nw):
+        for j in range(nh):
+            P[idx]=[i*width,15.0-j*width]
+            idx+=1
+
+def SetSprings(nw, nh) :
+    for i in range((nw-1)*nh) :
+        r = i//(nw-1)
+        c = i%(nw-1)
+        idx = c*nh+r
+        S[i] = [idx, idx+nh]
+    for i in range((nh-1)*nw) :
+        c = i//(nh-1)
+        r = i%(nh-1)
+        idx = c*nh+r
+        S[i+(nw-1)*nh] = [idx, idx+1]
+    for i in range(0, (nw-1)*(nh-1)*2, 2):
+        halfI = i/2
+        r = halfI//(nw - 1)
+        c = halfI %(nw - 1)
+        idx = c * nh + r
+        S[i + (nw - 1) * nh + (nh - 1) * nw]     = [idx, idx + 1 + nh]
+        S[i + (nw - 1) * nh + (nh - 1) * nw + 1] = [idx + 1, idx + nh]
+
+
+SetVertices(nW, nH, wLen)
+SetSprings(nW, nH)
+
+l0 = []
+
+for i in range(nS):
+    a = S[i][0]
+    b = S[i][1]
+    l0.append(distance(P[a], P[b]))
+
+k = 12500.0
+d = 0.5
+g = np.array([0,-9.8])
+scat = plt.scatter(P[:, 0], P[:, 1])
+
+#polygon1 = Polygon([P[0], P[1], P[2]], closed = True)
+#polygon2 = Polygon([P[1], P[3], P[2]], closed = True)
+#patch=ax.add_patch(polygon1)
+#patch=ax.add_patch(polygon2)
+
+plt.xlim(-10,10)
+plt.ylim(0,20)
+
+startFlag = True
+
+def start(event) :
+    global startFlag
+    startFlag = True
+
+def reset(event) :
+    global P, V, startFlag, nW, nH, wLen
+    SetVertices(nW, nH, wLen)
+    SetSprings(nW, nH)
+    startFlag = False
+
+def update(frame) :
+    global P, S, F, l0, k, d, startFlag
+    h = 0.01
+
+    if startFlag is False:
+        scat.set_offsets(P)
+        return scat,
+
+
+    for i in range(nP):
+        F[i] = [0,0]
+
+    for i in range(nS):  # for every spring
+        a = S[i][0]
+        b = S[i][1]
+        l = distance(P[a], P[b])
+        m1 = 1.05;
+        m2 = 1.05;
+        omega1 = k/m1
+        omega2 = k/m2
+        omega = np.sqrt(omega1 + omega2)
+
+        vr = V[b]-V[a]
+        deform = l - l0[i]
+        ab = (P[b] - P[a])
+        if l > 0.0 :
+            abBar = ab / l
+            dldt = np.dot(ab, vr)/l
+        else :
+            abBar = np.array([1.0, 0.0])
+            dldt = 0.0
+
+        alpha = d*np.sqrt(k*(m1+m2)) #/(2.0*np.sqrt(k*(m1+m2))) ################### should be clearly explained
+        A = np.sqrt(deform*deform + dldt*dldt*(m1*m2)/(k*(m1+m2)))
+        dDA = 0.0
+        arcsine = 0.0
+        if A != 0.0 :
+            arcsine = np.arcsin(deform/A)
+
+        if deform>0 and dldt < 0 :
+            arcsine = np.pi - arcsine
+
+        if deform<=0 :
+            if dldt > 0 :
+                arcsine = 2.0 * np.pi + arcsine
+            else :
+                arcsine = np.pi - arcsine
+
+        t = arcsine
+        T0 = t / omega
+        T1 = T0 + h
+        exp_kdt0 = np.exp(-alpha*T0)
+        exp_kdh = np.exp(-alpha*h)
+        coeff =  0.5 * A * k / ((omega*omega + alpha*alpha)) # 0.5 should be inverse proportional to mass
+        swt = np.sin(omega*T0)
+        cwt = np.cos(omega*T0)
+        swh = np.sin(omega*h)
+        cwh = np.cos(omega*h)
+
+        f = -coeff*exp_kdt0 * ( swt*(exp_kdh*(alpha*cwh-omega*swh) - alpha) + cwt*(exp_kdh*(alpha*swh + omega*cwh) - omega) )
+        F[a] += (f/h)*abBar;
+        F[b] -= (f/h)*abBar;
+
+    for i in range(nP):
+        if i != -1: #0 and i != nH*(nW-1) :
+            V[i] +=  F[i]*h + g*h
+    for i in range(nP):
+        P[i] += V[i]*h
+
+    # collision
+    e = 0.0;
+    for i in range(nP):
+        if P[i][1] < 0:
+            P[i][1] -= (1.0+e)*P[i][1]
+            if V[i][1] < 0:
+                V[i][1] -= (1.0 + e) * V[i][1]
+
+    scat.set_offsets(P)
+    return scat,
+
+plt.grid(True)
+
+startBox = plt.axes([0.1, 0.9, 0.1, 0.05])
+bStart = Button(startBox, 'Start')
+bStart.on_clicked(start)
+
+resetBox = plt.axes([0.2, 0.9, 0.1, 0.05])
+bReset = Button(resetBox, 'Reset')
+bReset.on_clicked(reset)
+
+animation = FuncAnimation(fig, update, frames=1000, interval = 30, blit=True)
+#animation.save('triangle.mp4', writer="ffmpeg")
+plt.show()
+```
+```python
