@@ -223,18 +223,19 @@ for i in range(nS):
     b = S[i][1]
     l0.append(distance(P[a], P[b]))
 
-k = 1000000000.0
+k = 100000000.0
 #k = 4000.0
 d = 0.1
 g = np.array([0,-9.8])
-h = 0.01
-m1 = 10.01
-m2 = 10.01
+h = 0.03
+m1 = 5.01
+m2 = 5.01
 omega = np.sqrt(k * (m1 + m2) / (m1*m2)) * np.sqrt(1 - d * d * (m1 + m2) / (2.0 * k * (m1 * m2)))
 alpha = d*(m1+m2)/(2.0*(m1*m2))
-iter = int(h // (np.pi * 2.5 / omega)) + 1
+iter = int(h // (np.pi *11.4 / omega)) + 1
 h = h / iter
 print (h)
+criticalInterval = np.pi/omega
 
 
 
@@ -394,7 +395,7 @@ plt.text(-9, 13, r'$\kappa_d$ = ' + str(d))
 plt.text(-9, 12, r'$mass$ = ' + str(m1))
 plt.text(-9, 11, r'$h$ = ' + str(h))
 plt.text( 3, 15, r'$Ae^{-\alpha t} \sin {\omega_{d} t}$ ')
-
+plt.text( 3, 14, r'$h_{c}$ = ' + str(criticalInterval))
 startBox = plt.axes([0.2, 0.8, 0.1, 0.05])
 bStart = Button(startBox, 'Start')
 bStart.on_clicked(start)
@@ -404,11 +405,13 @@ bReset = Button(resetBox, 'Reset')
 bReset.on_clicked(reset)
 
 animation = FuncAnimation(fig, update, interval = 10, frames = 2000, blit=True)
-animation.save('triangle.mp4', writer="ffmpeg")
+#animation.save('triangle.mp4', writer="ffmpeg")
 
 plt.show()
 ```
+
 ### 0721A version home
+
 ``` python
 # -----------------------------------------------------------------------------
 # 2017, Young-Min Kang. All Rights Reserved.
