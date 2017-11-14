@@ -12,7 +12,7 @@ Jump to
 
 | [[matplotlib|PythonStudy_matplotlib]]
 
-[[<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/01Bars.JPG" width=150>|PyMat_SimpleBar]]
+[<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/01Bars.JPG" width=150>|PyMat_SimpleBar]
 
 [[<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/PolarBar.JPG" width=150>|PyMat_PolarBars]]
 
