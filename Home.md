@@ -18,7 +18,7 @@ Jump to
 [[<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/bubble.gif" width=150>|PyMat_FuncAni]]
 [[<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/quick.gif" width=150>|PyMat_ArtistAni]]
 [[<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/curveDrop.gif" width=150>|PyMat_Buttons]]
-[[<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/triangle.gif" width=150|PyMat_SimulationEuler]] 
+[[<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/triangle.gif" width=150|PyMat_SimulationEuler]]
 [[<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/harmonic.gif" width=150>|PyMat_SimulationHarmonic]]
 
 
