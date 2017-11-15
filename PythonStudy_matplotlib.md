@@ -22,13 +22,13 @@ To [PythonStudy Home](https://github.com/dknife/PythonStudy/wiki)
 
 
 <a href="https://github.com/dknife/PythonStudy/wiki/PyMat_SimpleBar">
-단순 바 차트<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/01Bars.JPG" width=300></a>
+<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/01Bars.JPG" width=300></a>
 
 
 
 ### Polar Bars
 
-[[<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/PolarBar.JPG" width=300>|PyMat_PolarBars]]
+<a href="https://github.com/dknife/PythonStudy/wiki/PyMat_PolarBars"><img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/PolarBar.JPG" width=300></a>
 
 
 
