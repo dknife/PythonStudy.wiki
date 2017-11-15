@@ -12,21 +12,52 @@ Jump to
 
 | [[matplotlib|PythonStudy_matplotlib]]
 
-<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/01Bars.JPG" width=150>[[simple bar|PyMat_SimpleBar]]
+#### Simple Bar chart
 
-[[<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/PolarBar.JPG" width=150>|PyMat_PolarBars]]
 
-[[<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/histogram.JPG" width=150>|PyMat_Histogram]]
+<a href="https://github.com/dknife/PythonStudy/wiki/PyMat_SimpleBar">
+<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/01Bars.JPG" width=100></a>
 
-[[<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/bubble.gif" width=150>|PyMat_FuncAni]]
 
-[[<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/quick.gif" width=150>|PyMat_ArtistAni]]
 
-[[<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/curveDrop.gif" width=150>|PyMat_Buttons]]
+### Polar Bars
 
-[[<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/triangle.gif" width=150|PyMat_SimulationEuler]]
+<a href="https://github.com/dknife/PythonStudy/wiki/PyMat_PolarBars"><img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/PolarBar.JPG" width=100></a>
 
-[[<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/harmonic.gif" width=150>|PyMat_SimulationHarmonic]]
+
+
+### Histogram
+
+<a href="https://github.com/dknife/PythonStudy/wiki/PyMat_Histogram"><img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/histogram.JPG" width=100></a>
+
+### FuncAnimation
+
+<a href="https://github.com/dknife/PythonStudy/wiki/PyMat_FuncAni"><img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/bubble.gif" width=100></a>
+
+
+### ArtistAnimation
+
+<a href="https://github.com/dknife/PythonStudy/wiki/PyMat_ArtistAni"><img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/quick.gif" width=100></a>
+
+
+### Buttons
+
+<a href="https://github.com/dknife/PythonStudy/wiki/PyMat_Buttons"><img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/curveDrop.gif" width=100></a>
+
+
+
+### Simulation
+
+#### Simple Euler Spring-Damper vs. Young-Min's Harmonic Spring-Damper
+
+Euler Integration
+
+<a href="https://github.com/dknife/PythonStudy/wiki/PyMat_SimulationEuler"><img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/triangle.gif" width=100></a>
+
+
+Young-Min's Harmonic Spring-Damper
+
+<a href="https://github.com/dknife/PythonStudy/wiki/PyMat_SimulationHarmonic"><img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/harmonic.gif" width=100></a>
 
 
 | [[PyOpenGL|PythonStudy_PyOpenGL]]
