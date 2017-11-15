@@ -34,21 +34,21 @@ To [PythonStudy Home](https://github.com/dknife/PythonStudy/wiki)
 
 ### Histogram
 
-[[<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/histogram.JPG" width=300>|PyMat_Histogram]]
+<a href="https://github.com/dknife/PythonStudy/wiki/PyMat_Histogram"><img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/histogram.JPG" width=300></a>
 
 ### FuncAnimation
 
-[[<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/bubble.gif" width=256>|PyMat_FuncAni]]
+<a href="https://github.com/dknife/PythonStudy/wiki/PyMat_FuncAni"><img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/bubble.gif" width=256></a>
 
 
 ### ArtistAnimation
 
-[[<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/quick.gif" width=256>|PyMat_ArtistAni]]
+<a href="https://github.com/dknife/PythonStudy/wiki/PyMat_ArtistAni"><img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/quick.gif" width=256></a>
 
 
 ### Buttons
 
-[[<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/curveDrop.gif" width=256>|PyMat_Buttons]]
+<a href="https://github.com/dknife/PythonStudy/wiki/PyMat_Buttons"><img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/curveDrop.gif" width=256></a>
 
 
 
@@ -58,11 +58,11 @@ To [PythonStudy Home](https://github.com/dknife/PythonStudy/wiki)
 
 Euler Integration
 
-[[<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/triangle.gif" width=256>|PyMat_SimulationEuler]]
+<a href="https://github.com/dknife/PythonStudy/wiki/PyMat_SimulationEuler"><img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/triangle.gif" width=256></a>
 
 
 Young-Min's Harmonic Spring-Damper
 
-[[<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/harmonic.gif" width=256>|PyMat_SimulationHarmonic]]
+<a href="https://github.com/dknife/PythonStudy/wiki/PyMat_SimulationHarmonic"><img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/harmonic.gif" width=256></a>
 
 
