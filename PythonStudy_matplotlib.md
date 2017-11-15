@@ -21,7 +21,7 @@ To [PythonStudy Home](https://github.com/dknife/PythonStudy/wiki)
 #### Simple Bar chart
 
 
-<a href=[[단순 바 차트|PyMat_SimpleBar]]> <img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/01Bars.JPG" width=300></a>
+[[단순 바 차트|PyMat_SimpleBar]]<img src="https://github.com/dknife/PythonStudy/blob/master/matplotlib/images/01Bars.JPG" width=300></a>
 
 
 
